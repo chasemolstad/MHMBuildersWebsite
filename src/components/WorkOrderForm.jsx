@@ -2,6 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 function WorkOrderForm() {
   const siteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY
+  // Allowed email domains (just the domain, no @) and specific addresses
+  const allowedDomains = [
+    'xcontractors.com',
+    'ycontractors.com'
+  ]
+  const allowedEmails = [
+    // Add specific allowed emails here, e.g.:
+    // 'john@xcontractors.com',
+    // 'jane@ycontractors.com',
+    'bill@xyz.com'
+  ]
   const [values, setValues] = useState({
     firstName: '',
     lastName: '',
@@ -168,6 +179,18 @@ function WorkOrderForm() {
       return
     }
 
+
+    // Email allowlist check (domain or specific email)
+    const email = values.email.trim().toLowerCase()
+    const emailDomain = email.substring(email.lastIndexOf('@') + 1)
+    const isAllowed =
+      allowedEmails.includes(email) ||
+      allowedDomains.some(domain => emailDomain === domain)
+    if (!isAllowed) {
+      alert('You are not registered with MHM Builders. Please give us a call or email to get in contact.')
+      return
+    }
+
     // If reCAPTCHA is configured and rendered, execute it; otherwise fallback to direct submit
     if (siteKey && recaptchaId != null && window.grecaptcha) {
       setSubmitting(true)
@@ -186,6 +209,21 @@ function WorkOrderForm() {
     <section className="workorder">
       <div className="form-card">
         <h2 className="form-title">Initiate a Work Order</h2>
+        <div style={{
+          background: '#fffbe6',
+          color: '#b45309',
+          border: '1px solid #fde68a',
+          borderRadius: '6px',
+          padding: '10px 18px',
+          margin: '0 0 18px 0',
+          textAlign: 'center',
+          fontSize: '15px',
+          fontWeight: 500,
+        }}>
+          <span>
+            <strong>For current clients only:</strong> This work order form is for registered MHM Builders clients. If you are not a current client, please call or email us to get in contact.
+          </span>
+        </div>
         <p className="form-subtitle">Provide your contact details and attach any relevant photos. We'll follow up promptly.</p>
         <form className="form" onSubmit={onSubmit} noValidate>
           <div className="form-grid">

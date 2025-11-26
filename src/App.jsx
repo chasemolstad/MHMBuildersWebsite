@@ -76,7 +76,7 @@ function App() {
 
   // Scroll to hash targets after route changes
   useEffect(() => {
-    // If we have a hash like #about, try to scroll to it smoothly
+    // Always scroll to hash if present, even if path/hash didn't change
     if (location.hash) {
       const id = location.hash.slice(1)
       // use rAF to ensure new route content is committed
@@ -90,7 +90,8 @@ function App() {
       // no hash: scroll to top on any route change
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
-  }, [location.pathname, location.hash])
+    // Also depend on location.key so it runs on every navigation
+  }, [location.pathname, location.hash, location.key])
   
   return (
     <>
