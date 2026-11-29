@@ -96,6 +96,7 @@ function App() {
   return (
     <>
       <div className="view">
+          <div className="wip-banner" role="status">Work in progress</div>
           <nav className="nav-banner" ref={navBannerRef}>
             <div className="nav-left">
               <div className="nav-info">
