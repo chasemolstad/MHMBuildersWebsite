@@ -43,7 +43,11 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(255, 255, 255, 0.95);
+  /* white wash keeps the white/gray logo and black contact text readable over the photo */
+  /* shortcut: hotlinked Unsplash skyline (free license), swap for a local asset in src/assets if preferred */
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+    url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1920&q=70&fm=jpg&fit=crop') center / cover no-repeat;
   padding: 70px 40px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.12);
   z-index: 100;
